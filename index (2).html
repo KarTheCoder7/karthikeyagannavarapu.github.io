@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Karthikeya Gannavarapu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f3ec;
+    --text: #1e1c18;
+    --muted: #5a5750;
+    --dim: #b0ada4;
+    --border: #dddad0;
+    --accent: #1a3d6e;
+    --link: #1a3d6e;
+    --card-bg: #eceade;
+    --card-border: #d4d1c4;
+  }
+  [data-theme="dark"] {
+    --bg: #141310;
+    --text: #eae7df;
+    --muted: #9a9690;
+    --dim: #504e48;
+    --border: #2a2822;
+    --accent: #7ab3f0;
+    --link: #7ab3f0;
+    --card-bg: #1c1a16;
+    --card-border: #2e2c26;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    transition: background 0.3s, color 0.3s;
+  }
+
+  .page {
+    max-width: 740px;
+    margin: 0 auto;
+    padding: 52px 32px 96px;
+  }
+
+  /* TOGGLE */
+  .toggle-row {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 56px;
+    opacity: 0;
+    animation: up 0.5s 0.05s forwards;
+  }
+  .toggle-btn {
+    background: none;
+    border: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    color: var(--muted);
+    cursor: pointer;
+    display: flex; align-items: center; gap: 6px;
+    padding: 0;
+    transition: color 0.2s;
+  }
+  .toggle-btn:hover { color: var(--text); }
+
+  /* HERO */
+  .greeting {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    color: var(--muted);
+    margin-bottom: 6px;
+    opacity: 0;
+    animation: up 0.5s 0.2s forwards;
+  }
+
+  .name-row {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: up 0.55s 0.35s forwards;
+  }
+
+  .name {
+    font-family: 'EB Garamond', serif;
+    font-weight: 500;
+    font-size: clamp(44px, 8vw, 70px);
+    line-height: 1;
+    letter-spacing: -0.01em;
+    color: var(--text);
+  }
+
+  .connect-btn {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    color: #fff;
+    background: var(--accent);
+    border: none;
+    border-radius: 4px;
+    padding: 8px 16px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+    animation: bounce 2.2s ease-in-out infinite;
+    transition: opacity 0.2s;
+  }
+  .connect-btn:hover { opacity: 0.85; }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    45%       { transform: translateY(-5px); }
+    65%       { transform: translateY(-2px); }
+  }
+
+  .bio {
+    font-family: 'EB Garamond', serif;
+    font-size: 18px;
+    line-height: 1.72;
+    color: var(--muted);
+    max-width: 660px;
+    opacity: 0;
+    animation: up 0.5s 0.5s forwards;
+  }
+  .bio strong { color: var(--text); font-weight: 500; }
+  .bio a {
+    color: var(--link);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s;
+  }
+  .bio a:hover { border-color: var(--link); }
+
+  /* DIVIDER */
+  hr {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 36px 0;
+  }
+
+  /* SECTION */
+  .section {
+    opacity: 0;
+    animation: up 0.5s forwards;
+  }
+  .section:nth-of-type(1) { animation-delay: 0.68s; }
+  .section:nth-of-type(2) { animation-delay: 0.78s; }
+
+  .section-title {
+    font-family: 'EB Garamond', serif;
+    font-weight: 600;
+    font-size: 22px;
+    color: var(--text);
+    margin-bottom: 18px;
+  }
+
+  /* ── PROJECT BOXES ── */
+  .project-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  @media (max-width: 540px) { .project-grid { grid-template-columns: 1fr; } }
+
+  .project-box {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
+    padding: 22px 22px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: border-color 0.25s;
+    position: relative;
+    overflow: hidden;
+    min-height: 260px;
+  }
+  .project-box:hover { border-color: var(--accent); }
+
+  /* SVG background illustration */
+  .proj-bg {
+    position: absolute;
+    bottom: -8px;
+    right: -8px;
+    width: 140px;
+    height: 140px;
+    opacity: 0.07;
+    pointer-events: none;
+    transition: opacity 0.3s;
+  }
+  .project-box:hover .proj-bg { opacity: 0.13; }
+
+  /* dark mode slightly higher opacity */
+  [data-theme="dark"] .proj-bg { opacity: 0.1; }
+  [data-theme="dark"] .project-box:hover .proj-bg { opacity: 0.18; }
+
+  .proj-content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+  }
+
+  .proj-name {
+    font-family: 'EB Garamond', serif;
+    font-weight: 600;
+    font-size: 18px;
+    color: var(--text);
+    line-height: 1.2;
+  }
+
+  .proj-badge {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    color: #fff;
+    background: #b36a10;
+    border-radius: 3px;
+    padding: 2px 8px;
+    width: fit-content;
+  }
+
+  .proj-desc {
+    font-family: 'EB Garamond', serif;
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: var(--muted);
+    flex: 1;
+  }
+
+  .proj-links {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    margin-top: 4px;
+  }
+  .proj-link {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    color: var(--link);
+    text-decoration: none;
+    border: 1px solid var(--card-border);
+    border-radius: 4px;
+    padding: 4px 11px;
+    transition: border-color 0.2s;
+  }
+  .proj-link:hover { border-color: var(--link); }
+
+  /* ── BOTTOM THREE COLUMNS ── */
+  .bottom-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 0 40px;
+  }
+  @media (max-width: 600px) { .bottom-grid { grid-template-columns: 1fr; gap: 32px 0; } }
+
+  .bottom-col .section-title { font-size: 19px; margin-bottom: 14px; }
+
+  .row-item {
+    padding: 11px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .row-item:first-child { border-top: 1px solid var(--border); }
+
+  .row-main {
+    font-family: 'EB Garamond', serif;
+    font-size: 15.5px;
+    font-weight: 500;
+    color: var(--text);
+    line-height: 1.3;
+  }
+  .row-sub {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    color: var(--dim);
+    margin-top: 2px;
+    line-height: 1.4;
+  }
+
+  .skill-row {
+    padding: 9px 0;
+    border-bottom: 1px solid var(--border);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .skill-row:first-child { border-top: 1px solid var(--border); }
+
+  /* FOOTER */
+  .footer-text {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    color: var(--dim);
+    text-align: center;
+    opacity: 0;
+    animation: up 0.4s 1.1s forwards;
+  }
+
+  @keyframes up {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- TOGGLE -->
+  <div class="toggle-row">
+    <button class="toggle-btn" id="themeBtn">
+      <span id="themeIcon">🌙</span>
+      <span id="themeLabel">Prefer dark mode?</span>
+    </button>
+  </div>
+
+  <!-- HERO -->
+  <p class="greeting">Hey 👋 my name is</p>
+  <div class="name-row">
+    <span class="name">Karthikeya Gannavarapu</span>
+    <a href="https://www.linkedin.com/in/karthikeya-gannavarapu-37a234294/" target="_blank" class="connect-btn">Let's connect →</a>
+  </div>
+  <p class="bio">
+    I'm a <strong>UC Berkeley</strong> Computer Science &amp; Business Administration major with a focus in <strong>cybersecurity</strong>. I love playing tennis (I'm a national athlete!), astronomy (follow my space account: <a href="https://www.instagram.com/spaceexplained101/" target="_blank">@spaceexplained101</a>), solo travel, and gaming! Here's a small overview of some of my projects and work experience I'm most proud of!
+  </p>
+
+  <hr>
+
+  <!-- PROJECTS -->
+  <div class="section">
+    <div class="section-title">Projects</div>
+    <div class="project-grid">
+
+      <!-- SIEM card — circuit / security illustration -->
+      <div class="project-box">
+        <svg class="proj-bg" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="20" width="160" height="160" rx="8" stroke="currentColor" stroke-width="3"/>
+          <rect x="50" y="50" width="100" height="100" rx="4" stroke="currentColor" stroke-width="2.5"/>
+          <circle cx="100" cy="100" r="28" stroke="currentColor" stroke-width="2.5"/>
+          <circle cx="100" cy="100" r="10" stroke="currentColor" stroke-width="2"/>
+          <line x1="100" y1="20" x2="100" y2="50" stroke="currentColor" stroke-width="2"/>
+          <line x1="100" y1="150" x2="100" y2="180" stroke="currentColor" stroke-width="2"/>
+          <line x1="20" y1="100" x2="50" y2="100" stroke="currentColor" stroke-width="2"/>
+          <line x1="150" y1="100" x2="180" y2="100" stroke="currentColor" stroke-width="2"/>
+          <line x1="50" y1="50" x2="30" y2="30" stroke="currentColor" stroke-width="1.5"/>
+          <line x1="150" y1="50" x2="170" y2="30" stroke="currentColor" stroke-width="1.5"/>
+          <line x1="50" y1="150" x2="30" y2="170" stroke="currentColor" stroke-width="1.5"/>
+          <line x1="150" y1="150" x2="170" y2="170" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="30" cy="30" r="5" stroke="currentColor" stroke-width="2"/>
+          <circle cx="170" cy="30" r="5" stroke="currentColor" stroke-width="2"/>
+          <circle cx="30" cy="170" r="5" stroke="currentColor" stroke-width="2"/>
+          <circle cx="170" cy="170" r="5" stroke="currentColor" stroke-width="2"/>
+          <path d="M72 100 L84 88 L92 96 L108 80 L116 88 L128 100" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div class="proj-content">
+          <div class="proj-name">Machine Learning SIEM</div>
+          <p class="proj-desc">
+            End-to-end SIEM-style telemetry monitoring and anomaly detection platform for simulated rocket telemetry and network signals, featuring log ingestion, real-time dashboards, and Isolation Forest ML models for anomaly detection.
+          </p>
+          <div class="proj-links">
+            <a href="https://github.com/KarTheCoder7/siem-ml-anomaly-detection" target="_blank" class="proj-link">GitHub →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- BenchBrain card — molecule / science illustration -->
+      <div class="project-box">
+        <svg class="proj-bg" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="100" cy="100" r="18" stroke="currentColor" stroke-width="3"/>
+          <circle cx="50"  cy="65"  r="13" stroke="currentColor" stroke-width="2.5"/>
+          <circle cx="150" cy="65"  r="13" stroke="currentColor" stroke-width="2.5"/>
+          <circle cx="50"  cy="135" r="13" stroke="currentColor" stroke-width="2.5"/>
+          <circle cx="150" cy="135" r="13" stroke="currentColor" stroke-width="2.5"/>
+          <circle cx="100" cy="30"  r="10" stroke="currentColor" stroke-width="2"/>
+          <circle cx="100" cy="170" r="10" stroke="currentColor" stroke-width="2"/>
+          <line x1="88"  y1="92"  x2="61"  y2="75"  stroke="currentColor" stroke-width="2"/>
+          <line x1="112" y1="92"  x2="139" y2="75"  stroke="currentColor" stroke-width="2"/>
+          <line x1="88"  y1="108" x2="61"  y2="125" stroke="currentColor" stroke-width="2"/>
+          <line x1="112" y1="108" x2="139" y2="125" stroke="currentColor" stroke-width="2"/>
+          <line x1="100" y1="82"  x2="100" y2="40"  stroke="currentColor" stroke-width="2"/>
+          <line x1="100" y1="118" x2="100" y2="160" stroke="currentColor" stroke-width="2"/>
+          <line x1="44"  y1="53"  x2="30"  y2="30"  stroke="currentColor" stroke-width="1.5"/>
+          <line x1="156" y1="53"  x2="170" y2="30"  stroke="currentColor" stroke-width="1.5"/>
+          <line x1="44"  y1="147" x2="30"  y2="170" stroke="currentColor" stroke-width="1.5"/>
+          <line x1="156" y1="147" x2="170" y2="170" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+        <div class="proj-content">
+          <div class="proj-name">BenchBrain</div>
+          <span class="proj-badge">🏆 CalHacks '25</span>
+          <p class="proj-desc">
+            AI-powered research assistant that turns lab notes, measurements, and assay results into actionable insights. Performs statistical reasoning, cross-references public datasets, and visualizes key patterns via protein graphs.
+          </p>
+          <div class="proj-links">
+            <a href="https://github.com/KarTheCoder7/BenchBrain" target="_blank" class="proj-link">GitHub →</a>
+            <a href="https://devpost.com/software/benchbrain" target="_blank" class="proj-link">Devpost →</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <hr>
+
+  <!-- BOTTOM THREE -->
+  <div class="section">
+    <div class="bottom-grid">
+
+      <div class="bottom-col">
+        <div class="section-title">Experience</div>
+        <div>
+          <div class="row-item">
+            <div class="row-main">Ursa Major Technologies</div>
+            <div class="row-sub">Strategy Analyst · Security &amp; Infra<br>Dec 2025 – Present</div>
+          </div>
+          <div class="row-item">
+            <div class="row-main">ORE</div>
+            <div class="row-sub">SWE Intern · Space Startup<br>Sep – Dec 2025</div>
+          </div>
+          <div class="row-item">
+            <div class="row-main">Civibot Io</div>
+            <div class="row-sub">SWE Intern · AI Startup<br>Jun – Aug 2025</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bottom-col">
+        <div class="section-title">Toolkit</div>
+        <div>
+          <div class="skill-row">Python · Java · JavaScript</div>
+          <div class="skill-row">AWS · Docker · ELK Stack</div>
+          <div class="skill-row">FastAPI · Flask · Next.js</div>
+          <div class="skill-row">scikit-learn · Pandas</div>
+          <div class="skill-row">REST APIs · Git</div>
+        </div>
+      </div>
+
+      <div class="bottom-col">
+        <div class="section-title">Outside Class</div>
+        <div>
+          <div class="row-item">
+            <div class="row-main">OPCS Berkeley</div>
+            <div class="row-sub">Project Manager · Founder Award</div>
+          </div>
+          <div class="row-item">
+            <div class="row-main">NewSpace @ Berkeley</div>
+            <div class="row-sub">GTM strategy with Ursa Major Technologies</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <hr>
+
+  <p class="footer-text">Made with 🤍 by Karthikeya Gannavarapu · Built with HTML5, CSS3 &amp; vanilla JavaScript · 2026</p>
+
+</div>
+<script>
+  const btn = document.getElementById('themeBtn');
+  const icon = document.getElementById('themeIcon');
+  const label = document.getElementById('themeLabel');
+  const html = document.documentElement;
+  let dark = false;
+  btn.addEventListener('click', () => {
+    dark = !dark;
+    html.setAttribute('data-theme', dark ? 'dark' : 'light');
+    icon.textContent = dark ? '☀️' : '🌙';
+    label.textContent = dark ? 'Back to light?' : 'Prefer dark mode?';
+  });
+</script>
+</body>
+</html>
